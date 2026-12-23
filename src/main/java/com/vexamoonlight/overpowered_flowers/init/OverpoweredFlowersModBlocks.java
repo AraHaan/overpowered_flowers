@@ -17,14 +17,11 @@ public class OverpoweredFlowersModBlocks {
 	public static final DeferredBlock<Block> GLASS_BOTTLE_PLANT;
 	public static final DeferredBlock<Block> GOLDEN_APPLE_PLANT;
 	static {
-		APPLE_PLANT = register("apple_plant", ApplePlantBlock::new);
-		GLASS_BOTTLE_PLANT = register("glass_bottle_plant", GlassBottlePlantBlock::new);
-		GOLDEN_APPLE_PLANT = register("golden_apple_plant", GoldenApplePlantBlock::new);
+		APPLE_PLANT = REGISTRY.register("apple_plant", ApplePlantBlock::new);
+		GLASS_BOTTLE_PLANT = REGISTRY.register("glass_bottle_plant", GlassBottlePlantBlock::new);
+		GOLDEN_APPLE_PLANT = REGISTRY.register("golden_apple_plant", GoldenApplePlantBlock::new);
 	}
 
 	// Start of user code block custom blocks
 	// End of user code block custom blocks
-	private static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, ? extends B> supplier) {
-		return REGISTRY.registerBlock(name, supplier);
-	}
 }
