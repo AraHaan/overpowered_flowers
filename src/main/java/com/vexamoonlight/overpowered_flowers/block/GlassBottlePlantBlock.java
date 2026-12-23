@@ -1,12 +1,12 @@
 package com.vexamoonlight.overpowered_flowers.block;
 
 import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.LevelReader;
@@ -31,16 +31,16 @@ import com.vexamoonlight.overpowered_flowers.init.OverpoweredFlowersModBlocks;
 
 public class GlassBottlePlantBlock extends FlowerBlock implements BonemealableBlock {
 	public GlassBottlePlantBlock(BlockBehaviour.Properties properties) {
-		super(MobEffects.SPEED, 100, properties.mapColor(MapColor.PLANT).sound(SoundType.GRASS).instabreak().noCollision().pushReaction(PushReaction.POPPED));
+		super(MobEffects.SPEED, 100, properties.mapColor(MapColor.PLANT).sound(BlockSoundSets.GRASS).instabreak().noCollision().pushReaction(PushReaction.POPPED));
 	}
 
 	@Override
-	public int getFlammability(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
+	public int getBurnOdds(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
 		return 100;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
+	public int getIgniteOdds(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
 		return 60;
 	}
 
