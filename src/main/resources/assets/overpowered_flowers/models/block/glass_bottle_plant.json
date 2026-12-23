@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "overpowered_flowers:block/glass_bottle_plant",
+    "particle": "overpowered_flowers:block/glass_bottle_plant"
+  }
+}

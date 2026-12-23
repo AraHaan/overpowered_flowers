@@ -1,0 +1,31 @@
+{
+  "type": "botanypots:crop",
+  "seed": {
+    "item": "overpowered_flowers:glass_bottle_plant"
+  },
+  "categories": [
+    "dirt"
+  ],
+  "growthTicks": 20,
+  "display": {
+    "block": "overpowered_flowers:glass_bottle_plant"
+  },
+  "drops": [
+    {
+      "chance": 1.00,
+      "output": {
+        "item": "minecraft:glass_bottle"
+      },
+      "minRolls": 4,
+      "maxRolls": 5
+    },
+    {
+      "chance": 1,
+      "output": {
+        "item": "overpowered_flowers:glass_bottle_plant"
+      },
+      "minRolls": 4,
+      "maxRolls": 5
+    }
+  ]
+}

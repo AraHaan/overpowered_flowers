@@ -1,0 +1,196 @@
+name: Publish Minecraft Mod
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish for Minecraft ${{ matrix.minecraft }} (${{ matrix.loader }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - branch: 1.20-forge
+            minecraft: '1.20.1'
+            modrinth_versions: '>=1.20.1 <1.21'
+            loader: forge
+            java: '17'
+            curseforge_versions: >-
+                Minecraft 1.20:1.20.1,
+                Minecraft 1.20:1.20.2,
+                Minecraft 1.20:1.20.2-Snapshot,
+                Minecraft 1.20:1.20.3,
+                Minecraft 1.20:1.20.3-Snapshot,
+                Minecraft 1.20:1.20.4,
+                Minecraft 1.20:1.20.5,
+                Minecraft 1.20:1.20.5-Snapshot,
+                Minecraft 1.20:1.20.6,
+                Client,
+                Server,
+                Forge,
+                Java:Java 17
+
+          - branch: 1.21-neoforge
+            minecraft: '1.21'
+            modrinth_versions: '>=1.21 <26.1'
+            loader: neoforge
+            java: '21'
+            curseforge_versions: >-
+                Minecraft 1.21:1.21,
+                Minecraft 1.21:1.21-Snapshot,
+                Minecraft 1.21:1.21.1,
+                Minecraft 1.21:1.21.1-Snapshot,
+                Minecraft 1.21:1.21.2,
+                Minecraft 1.21:1.21.2-Snapshot,
+                Minecraft 1.21:1.21.3,
+                Minecraft 1.21:1.21.4,
+                Minecraft 1.21:1.21.4-Snapshot,
+                Minecraft 1.21:1.21.5,
+                Minecraft 1.21:1.21.5-Snapshot,
+                Minecraft 1.21:1.21.6,
+                Minecraft 1.21:1.21.6-snapshot,
+                Minecraft 1.21:1.21.7,
+                Minecraft 1.21:1.21.8,
+                Minecraft 1.21:1.21.9,
+                Minecraft 1.21:1.21.9-snapshot,
+                Minecraft 1.21:1.21.10,
+                Minecraft 1.21:1.21.11,
+                Minecraft 1.21:1.21.11-snapshot,
+                Client,
+                Server,
+                NeoForge,
+                Java:Java 21
+
+          - branch: 26.1-neoforge
+            minecraft: '26.1 & 26.2'
+            modrinth_versions: '>=26.1 <26.3'
+            loader: neoforge
+            java: '25'
+            curseforge_versions: >-
+                Minecraft 26.1:26.1,
+                Minecraft 26.1:26.1.1,
+                Minecraft 26.1:26.1.2,
+                Minecraft 26.2:26.2,
+                Client,
+                Server,
+                NeoForge,
+                Java:Java 25
+
+          - branch: 26.3-neoforge
+            minecraft: '26.3'
+            modrinth_versions: '>=26.3 <26.4'
+            loader: neoforge
+            java: '25'
+            curseforge_versions: >-
+                Minecraft 26.3:26.3,
+                Client,
+                Server,
+                NeoForge,
+                Java:Java 25
+
+          - branch: 26.4-neoforge
+            minecraft: '26.4'
+            modrinth_versions: '>=26.4 <27.1'
+            loader: neoforge
+            java: '25'
+            curseforge_versions: >-
+                Minecraft 26.4:26.4,
+                Minecraft 26.4:26.4.1,
+                Client,
+                Server,
+                NeoForge,
+                Java:Java 25
+
+    steps:
+      - name: Checkout Minecraft branch
+        uses: actions/checkout@main
+        with:
+          ref: ${{ matrix.branch }}
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@main
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@main
+
+      # This is needed to be able to run ./gradlew below
+      # You can run `git update-index --chmod +x gradlew` then remove this step.
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew build
+
+      # <modid>-<mod version>-<mc version>-<loader>.jar
+      - name: Find release JAR
+        id: artifact
+        shell: pwsh
+        run: |
+          $jars = @(Get-ChildItem -Path "." -Filter "*.jar" -File)
+          if ($jars.Count -ne 1) {
+            throw "Expected exactly one release JAR, found $($jars.Count)."
+          }
+          "path=$($jars[0].FullName)" >> $env:GITHUB_OUTPUT
+          "name=$($jars[0].Name)" >> $env:GITHUB_OUTPUT
+
+      - name: Read Changelog files
+        id: changelog
+        shell: pwsh
+        env:
+          MOD_VERSION: ${{ github.ref_name }}
+        run: |
+          $modrinthPath = "changelog/$env:MOD_VERSION.md"
+          if (-not (Test-Path -LiteralPath $modrinthPath)) {
+            throw "Missing Modrinth changelog: $modrinthPath"
+          }
+          if (-not (Test-Path -LiteralPath "CHANGELOG.md")) {
+            throw "Missing CurseForge changelog: CHANGELOG.md"
+          }
+          $modrinthChangelog = Get-Content -LiteralPath $modrinthPath -Raw -Encoding UTF8
+          $curseforgeChangelog = Get-Content -LiteralPath "CHANGELOG.md" -Raw -Encoding UTF8
+          $modrinthDelimiter = [guid]::NewGuid().ToString()
+          $curseforgeDelimiter = [guid]::NewGuid().ToString()
+          @"
+          modrinth<<$modrinthDelimiter
+          $modrinthChangelog
+          $modrinthDelimiter
+          curseforge<<$curseforgeDelimiter
+          $curseforgeChangelog
+          $curseforgeDelimiter
+          "@ >> $env:GITHUB_OUTPUT
+
+      - name: Publish to Modrinth
+        uses: cloudnode-pro/modrinth-publish@main
+        with:
+          token: ${{ secrets.MODRINTH_API_KEY }}
+          project: ${{ secrets.MODRINTH_PROJECT_ID }}
+          version: ${{ github.ref_name  }}
+          loaders: ${{ matrix.loader }}
+          game-versions: ${{ matrix.modrinth_versions }}
+          files: ${{ steps.artifact.outputs.path }}
+          primary-file: ${{ steps.artifact.outputs.name }}
+          environment: client_and_server
+          changelog: ${{ steps.changelog.outputs.modrinth }}
+          channel: release
+
+      - name: Publish to CurseForge
+        uses: itsmeow/curseforge-upload@master
+        with:
+          token: ${{ secrets.CURSEFORGE_API_KEY }}
+          project_id: ${{ secrets.CURSEFORGE_PROJECT_ID }}
+          game_endpoint: minecraft
+          file_path: ${{ steps.artifact.outputs.path }}
+          game_versions: ${{ matrix.curseforge_versions }}
+          changelog: ${{ steps.changelog.outputs.curseforge }}

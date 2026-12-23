@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "overpowered_flowers:block/apple",
+    "particle": "overpowered_flowers:block/apple"
+  }
+}
