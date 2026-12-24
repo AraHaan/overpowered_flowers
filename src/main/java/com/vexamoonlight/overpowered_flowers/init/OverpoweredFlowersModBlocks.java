@@ -5,10 +5,13 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.resources.Identifier;
 
 import java.util.function.Function;
 
-import com.vexamoonlight.overpowered_flowers.block.*;
+import com.vexamoonlight.overpowered_flowers.block.GoldenApplePlantBlock;
+import com.vexamoonlight.overpowered_flowers.block.GlassBottlePlantBlock;
+import com.vexamoonlight.overpowered_flowers.block.ApplePlantBlock;
 import com.vexamoonlight.overpowered_flowers.OverpoweredFlowersMod;
 
 public class OverpoweredFlowersModBlocks {
@@ -24,7 +27,14 @@ public class OverpoweredFlowersModBlocks {
 
 	// Start of user code block custom blocks
 	// End of user code block custom blocks
-	private static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, ? extends B> supplier) {
-		return REGISTRY.registerBlock(name, supplier);
+
+	private static DeferredBlock<Block> register(String name, Function<BlockBehaviour.Properties, ? extends Block> supplier) {
+		DeferredBlock<Block> block = REGISTRY.registerBlock(name, supplier);
+		REGISTRY.addAlias(
+				// Old resource name.
+				Identifier.fromNamespaceAndPath("god_tier_equipment", name),
+				// new resource name.
+				Identifier.fromNamespaceAndPath(OverpoweredFlowersMod.MODID, name));
+		return block;
 	}
 }
