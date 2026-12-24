@@ -2,6 +2,8 @@
 
 A Minecraft mod which provides flowers which gives an overpowered amount of resources.
 
+Note: These flower blocks were originally in the God Tier Equipment mod but were split into this mod.
+
 ## Compatibility List
 
 | Minecraft Version | Supported |

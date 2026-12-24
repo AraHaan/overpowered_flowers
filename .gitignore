@@ -40,7 +40,7 @@ repo/
 !**/src/**/repo/
 
 # ignore the mod's built jar files.
-god_tier_equipment-*.jar
+overpowered_flowers-*.jar
 
 # keep the Paint.NET files private as they can expose sensitive information in the metadata to the files.
 pdn/
