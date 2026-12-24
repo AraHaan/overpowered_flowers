@@ -2,11 +2,9 @@ package com.vexamoonlight.overpowered_flowers.init;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredHolder;
 
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.BlockItem;
+import net.minecraft.resources.Identifier;
 
 import java.util.function.Function;
 
@@ -28,15 +26,13 @@ public class OverpoweredFlowersModItems {
 
 	// Start of user code block custom items
 	// End of user code block custom items
-	private static <I extends Item> DeferredItem<I> register(String name, Function<Item.Properties, ? extends I> supplier) {
-		return REGISTRY.registerItem(name, supplier, Item.Properties::new);
-	}
-
-	private static DeferredItem<Item> block(DeferredHolder<Block, Block> block) {
-		return block(block, new Item.Properties());
-	}
-
-	private static DeferredItem<Item> block(DeferredHolder<Block, Block> block, Item.Properties properties) {
-		return REGISTRY.registerItem(block.getId().getPath(), prop -> new BlockItem(block.get(), prop), () -> properties);
+	private static DeferredItem<Item> register(String name, Function<Item.Properties, ? extends Item> supplier) {
+		DeferredItem<Item> item = REGISTRY.registerItem(name, supplier, Item.Properties::new);
+		REGISTRY.addAlias(
+				// Old resource name.
+				Identifier.fromNamespaceAndPath("god_tier_equipment", name),
+				// new resource name.
+				Identifier.fromNamespaceAndPath(OverpoweredFlowersMod.MODID, name));
+		return item;
 	}
 }

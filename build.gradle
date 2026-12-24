@@ -180,7 +180,7 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('jar', Jar).configure {
     archiveFileName =
-            "${mod_id}-${mod_version}-${minecraft_version}-neoforge.jar"
+            "${mod_id}-${mod_version}-neoforge-${minecraft_version}.jar"
     destinationDirectory = layout.projectDirectory
 }
 
