@@ -3,5 +3,6 @@
   "textures": {
     "cross": "overpowered_flowers:block/golden_apple_plant",
     "particle": "overpowered_flowers:block/golden_apple_plant"
-  }
+  },
+  "render_type": "cutout"
 }

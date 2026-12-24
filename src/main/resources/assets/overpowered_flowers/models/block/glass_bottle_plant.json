@@ -3,5 +3,6 @@
   "textures": {
     "cross": "overpowered_flowers:block/glass_bottle_plant",
     "particle": "overpowered_flowers:block/glass_bottle_plant"
-  }
+  },
+  "render_type": "cutout"
 }

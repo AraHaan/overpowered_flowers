@@ -13,11 +13,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "overpowered_flowers:golden_apple_plant",
+          "name": "overpowered_flowers:apple_plant",
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
                 "min": 1,
                 "max": 2
@@ -27,17 +27,20 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_apple",
+          "name": "minecraft:apple",
           "weight": 1,
           "functions": [
             {
-              "function": "minecraft:set_count",
-              "count": 64
+              "function": "set_count",
+              "count": {
+                "min": 64,
+                "max": 64
+              }
             }
           ]
         }
       ]
     }
   ],
-  "random_sequence": "overpowered_flowers:blocks/golden_apple_plant"
+  "random_sequence": "overpowered_flowers:blocks/apple_plant"
 }

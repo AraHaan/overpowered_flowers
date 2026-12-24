@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "overpowered_flowers:apple_plant_recipe"
+        "recipe": "overpowered_flowers:glass_bottle_plant_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -11,17 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:stick"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "has_ingredient_1": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:apple"
+            "items": [
+              "minecraft:glass_bottle"
+            ]
           }
         ]
       },
@@ -31,13 +23,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_ingredient_0",
-      "has_ingredient_1"
+      "has_ingredient_0"
     ]
   ],
   "rewards": {
     "recipes": [
-      "overpowered_flowers:apple_plant_recipe"
+      "overpowered_flowers:glass_bottle_plant_recipe"
     ]
   }
 }
