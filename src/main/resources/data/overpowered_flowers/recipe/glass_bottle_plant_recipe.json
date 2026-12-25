@@ -2,6 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:glass_bottle",
     "minecraft:glass_bottle"
   ],
   "result": {
