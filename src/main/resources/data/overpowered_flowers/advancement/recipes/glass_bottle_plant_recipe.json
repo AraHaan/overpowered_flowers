@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "overpowered_flowers:glass_bottle_plant_recipe"
+        "recipes": "overpowered_flowers:glass_bottle_plant_recipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
